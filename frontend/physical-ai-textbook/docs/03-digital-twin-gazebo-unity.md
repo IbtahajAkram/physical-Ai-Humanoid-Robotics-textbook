@@ -6,7 +6,7 @@ sidebar_position: 4
 
 ## Introduction to Digital Twins
 
-Digital twins are virtual representations of physical systems that mirror their real-world counterparts in real-time. In robotics, digital twins enable safe testing, optimization, and validation of robot behaviors before deployment in physical environments.
+Digital twins are virtual representations of physical systems that mirror their real-world counterparts in real-time. They enable safe testing, optimization, and validation of robot behaviors before deployment in physical environments, particularly in the field of robotics.
 
 ## What is a Digital Twin?
 
