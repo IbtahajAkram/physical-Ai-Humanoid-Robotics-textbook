@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import React from 'react';
 import clsx from 'clsx';
 import styles from './styles.module.css';
 import MountainSvg from '@site/static/img/undraw_docusaurus_mountain.svg';
@@ -8,37 +8,37 @@ import ReactSvg from '@site/static/img/undraw_docusaurus_react.svg';
 type FeatureItem = {
   title: string;
   Svg: React.ComponentType<React.ComponentProps<'svg'>>;
-  description: ReactNode;
+  description: React.ReactNode;
 };
 
 const FeatureList: FeatureItem[] = [
   {
-    title: 'Easy to Use',
+    title: 'Interactive Chatbot',
     Svg: MountainSvg,
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        Ask questions about any section using our RAG-powered chatbot that helps
+        you understand robotics and AI concepts interactively.
       </>
     ),
   },
   {
-    title: 'Focus on What Matters',
+    title: 'Personalized Learning',
     Svg: TreeSvg,
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
+        Content adapts dynamically to your background in robotics or AI for a
+        better learning experience.
       </>
     ),
   },
   {
-    title: 'Powered by React',
+    title: 'Modern UI',
     Svg: ReactSvg,
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
+        Built with Docusaurus and React — fully responsive, accessible, and
+        optimized for reading on all devices.
       </>
     ),
   },
@@ -46,14 +46,13 @@ const FeatureList: FeatureItem[] = [
 
 function Feature({ title, Svg, description }: FeatureItem) {
   return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" style={{ width: '120px', height: '120px' }} />
-      </div>
-      <div className="text--center padding-horiz--md">
-        {/* Replace Heading with normal h3 */}
-        <h3>{title}</h3>
-        <p>{description}</p>
+    <div className={clsx('col col--4', styles.featureCol)}>
+      <div className={styles.featureCard}>
+        <div className="text--center">
+          <Svg className={styles.featureSvg} role="img" />
+        </div>
+        <h3 className={styles.featureTitle}>{title}</h3>
+        <p className={styles.featureDescription}>{description}</p>
       </div>
     </div>
   );
@@ -61,8 +60,15 @@ function Feature({ title, Svg, description }: FeatureItem) {
 
 export default function HomepageFeatures() {
   return (
-    <section className={styles.features}>
+    <section className={styles.featuresSection}>
       <div className="container">
+        <div className={styles.sectionHeader}>
+          <h2 className={styles.sectionTitle}>Welcome to Physical AI Textbook</h2>
+          <p className={styles.sectionSubtitle}>
+            Explore intelligent systems, robotics, and physical AI through
+            well-structured chapters and interactive features.
+          </p>
+        </div>
         <div className="row">
           {FeatureList.map((props, idx) => (
             <Feature key={idx} {...props} />

@@ -99,7 +99,7 @@ export default function LayoutWrapper(props: any) {
             width: '60px',
             height: '60px',
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        background: "linear-gradient(135deg, #16a34a, #4ade80)",
             color: 'white',
             border: 'none',
             cursor: 'pointer',
