@@ -13,7 +13,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import styles from './index.module.css';
-
+// ...
 function HomepageHeader() {
   const { siteConfig } = useDocusaurusContext();
   const [showAuth, setShowAuth] = useState(false);
