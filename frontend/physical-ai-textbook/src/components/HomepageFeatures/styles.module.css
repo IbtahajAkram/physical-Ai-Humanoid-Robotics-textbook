@@ -74,3 +74,42 @@
     padding: 1.5rem;
   }
 }
+
+
+/* Dark Mode Styles */
+@media (prefers-color-scheme: dark) {
+  .featuresSection {
+    background-color: #1f2937;
+    border-top: 1px solid #374151;
+  }
+
+  .sectionTitle {
+    color: #f9fafb;
+  }
+
+  .sectionSubtitle {
+    color: #d1d5db;
+  }
+
+  .featureCard {
+    background: #111827;
+    border: 1px solid #374151;
+  }
+
+  .featureCard:hover {
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+    border-color: #10b981;
+  }
+
+  .featureSvg {
+    color: #10b981;
+  }
+
+  .featureTitle {
+    color: #f9fafb;
+  }
+
+  .featureDescription {
+    color: #d1d5db;
+  }
+}

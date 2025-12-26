@@ -11,16 +11,12 @@ interface Message {
 interface ChatbotProps {
   currentChapter?: string;
   highlightedText?: string;
-  modelChoice?: "gpt-4-turbo" | "claude-3-opus" | "gemini-1.5-pro";
-  onModelChange?: (model: string) => void;
   authToken?: string | null;
 }
 
 export default function Chatbot({
   currentChapter,
   highlightedText,
-  modelChoice = "gpt-4-turbo",
-  onModelChange,
   authToken,
 }: ChatbotProps) {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -53,7 +49,7 @@ export default function Chatbot({
           message: input,
           chapter: currentChapter,
           highlightedText,
-          model: modelChoice,
+          model: "gemini-1.5-pro",
         }),
       });
       const data = await res.json();
@@ -93,15 +89,9 @@ export default function Chatbot({
           </div>
         </div>
         <div className="header-controls">
-          <select 
-            value={modelChoice} 
-            onChange={(e) => onModelChange?.(e.target.value)} 
-            className="model-selector"
-          >
-            <option value="gpt-4-turbo">GPT-4 Turbo</option>
-            <option value="claude-3-opus">Claude 3 Opus</option>
-            <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
-          </select>
+          <div className="model-indicator">
+            <span className="model-label">Gemini 1.5 Pro</span>
+          </div>
           <div className="minimize-btn">−</div>
         </div>
       </div>
@@ -262,18 +252,18 @@ export default function Chatbot({
   gap: 8px;
 }
 
-.model-selector {
-  background: #f3f4f6;
-  border: 1px solid #d1d5db;
-  color: #111827;
+.model-indicator {
+  background: #dbeafe;
+  border: 1px solid #3b82f6;
+  color: #1e40af;
   border-radius: 8px;
-  padding: 6px 8px;
+  padding: 6px 12px;
   font-size: 12px;
-  cursor: pointer;
+  font-weight: 500;
 }
 
-.model-selector:hover {
-  background: #e5e7eb;
+.model-label {
+  font-weight: 500;
 }
 
 .minimize-btn {

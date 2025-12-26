@@ -26,7 +26,7 @@ export default function Auth({ onAuthSuccess, onClose }: AuthProps) {
         ? { email, password }
         : { email, password, background: { description: background } };
 
-      const response = await fetch(endpoint, {
+      const response = await fetch(`/api${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
